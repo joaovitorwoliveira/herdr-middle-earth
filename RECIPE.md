@@ -23,7 +23,7 @@ The window is a row with no system title bar (`"titlebar": "none"`). The macOS w
 Themes: `{ "light": "shire", "dark": "mordor" }` set on the layout.
 
 - **Shire**: background `#f4ecd8`, text `#3a3226`. Colors: accent `#4e7a32`, chrome `#e6d8b4`, canvas `#ece1c3`, popover `#faf4e4`, border `#cdb88c`, input `#a8875a`, hover `#ddcda2`, selected `#d5dcae`, muted `#6a5a40`, dim `#88785b`.
-- **Mordor**: background `#2b2420`, text `#e4d6c2`. Colors: accent `#e0662e`, chrome `#33281f`, canvas `#2f251e`, popover `#3a2e26`, border `#563826`, input `#7a4a2e`, hover `#3f3027`, selected `#4f2e1f`, muted `#c9b8a0`, dim `#a08e76`.
+- **Mordor**: background `#120e0d`, text `#e4d6c2`. Colors: accent `#e0662e`, chrome `#1a1412`, canvas `#171211`, popover `#1f1815`, border `#3a2518`, input `#7a4a2e`, hover `#251c17`, selected `#2e1c13`, muted `#c9b8a0`, dim `#a08e76`.
 
 Program icons: Claude Code keeps its orange creature, now holding a gold ring. The shell is a round green hobbit door with a cream `>_` and a gold knob, drawn as a picture (`tint: false`).
 
