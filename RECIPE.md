@@ -18,7 +18,7 @@ The window is a row with no system title bar (`"titlebar": "none"`). The macOS w
 - **Work column**, right:
   - **Tabs**, 42px: the shipped `tabs`. It is a window drag area.
   - **Body**: a row with padding 8 and gap 8. The active tab's panes are cards: radius 10, a 1px `border` that turns `accent` on focus, and a 30px `pane` header always shown. A Files/Changes stack (368px, min 280, max 900) starts hidden on the right.
-  - **Status bar**, 28px (`fellowship-status`): the machine, the branch, then one colored dot and count per agent state that has agents: "N awaiting counsel" (blocked, in the `blocked` color), "N returned", "N on the road", "N resting". With no agents it says "The road is quiet". The palette hint sits on the far right. It also puts the number of blocked agents on the Dock icon with `setBadge`, only when the number changes, and clears it at zero.
+  - **Status bar**, 36px with 14px text (`fellowship-status`): the machine, the branch, then one colored dot and count per agent state that has agents: "N awaiting counsel" (blocked, in the `blocked` color), "N returned", "N on the road", "N resting". With no agents it says "The road is quiet". On the right, one item per subscription (Claude, Codex, Gemini): a 16px one-color logo, the 5-hour limit used ("4%") and the weekly one ("7d 8%"), `muted`, `ansi3` from 60% and `ansi1` from 85%, with the reset times in the tooltip. The palette hint sits on the far right. It also puts the number of blocked agents on the Dock icon with `setBadge`, only when the number changes, and clears it at zero.
 
 Themes: `{ "light": "shire", "dark": "mordor" }` set on the layout.
 
@@ -66,6 +66,9 @@ Program icons: Claude Code keeps its orange creature, now holding a gold ring. T
   - Sprites are in `sprites/<hero>[-work|-2|-idle|-idle-2|-blocked|-done].svg`: seven heroes with seven files each, and the same seven files for each rare edition as `<hero>-rare`, plus `gandalf-sax`.
   - The folder also holds `banners/<hero>[-rare]-<blocked|done>.png`, `sounds/` and `program-icons/`.
 - **`fellowship-status`:** a clone of `workspace-status`, with counts from `agents()` by status.
+  - `usage.js` holds each provider's command and parser: `claude -p /usage --safe-mode` (safe mode keeps the person's hooks from running), `codex app-server` with `account/rateLimits/read`, and `agy usage --json`. A provider whose command fails or reports no limits is hidden, and the cause goes to `console.error` once.
+  - It reads every 5 minutes, only while `window().visible` and the layout's `usage` option (a switch, on by default) is on.
+  - The logos are Herdr's `icons/claude.svg` and `icons/gemini.svg`. `codex.svg` is the mod's own copy of the glyph, because the shipped one has a tile that tints to a solid square.
 - **`fellowship-toast`:** a clone of `toast`.
   - `heroOf()` matches the title against `/^(.+) (finished|needs you)$/`. It reads the terminal from `action.args.terminal` when the action is `agent.focus`, then looks up `fellowship.cast` and `fellowship.rare`.
   - `init()` posts to the system by `window().platform`. On macOS it uses `exec("terminal-notifier", [...])` with `-activate dev.herdr.app -contentImage <appHome>/<png>`, falling back to `osascript` if that fails. On Linux it uses `exec("notify-send", ["-a", "Herdr", "-i", <png>, title, body])`. It skips this when `window().active` or during `checking()`.
@@ -85,7 +88,7 @@ Program icons: Claude Code keeps its orange creature, now holding a gold ring. T
   4. Merge `settings.snippet.json` into the home's `settings.json` (the `sounds` keys) and `programs.json` into the home's `programs.json` (the `claude` and `shell` entries), key by key, keeping everything else.
 
   On macOS and Linux, `./install.sh` does all of this and moves anything it replaces to `backups/middle-earth-<time>/`. On Windows, do it by hand.
-- **Version:** built and tested on Herdr 0.1.16, macOS. Linux and Windows follow the code and Herdr's docs, but nobody has tested them.
+- **Version:** needs Herdr 0.1.19, the first with layout options. Tested on 0.1.21, macOS. Linux and Windows follow the code and Herdr's docs, but nobody has tested them.
 - **Palette keys:** each grid character maps to a color per sprite. Overlays such as smoke, badges and weapons must use keys that the base palette does not use: smoke uses `1` to `6`. Otherwise they recolor a beard or a pack.
 - **Badges** are drawn into the empty top-left 4x5 corner. The generator asserts that the corner is empty.
 - **Program icons and sounds** belong to the person's own files, not to the layout. Herdr reads them from `programs.json` and `settings.json` for every layout.
@@ -106,3 +109,4 @@ Program icons: Claude Code keeps its orange creature, now holding a gold ring. T
 - An agent that needs you puts a number on the Dock icon.
 - With another app in front and `terminal-notifier` installed, the same message arrives as a macOS banner with the sprite.
 - The status bar counts agents by state, or says "The road is quiet".
+- With a signed-in `claude`, `codex` or `agy`, the status bar shows its limits within about 10 seconds, and switching off Model usage in Settings > Look removes them.

@@ -163,7 +163,7 @@
             "mod": "fellowship-status"
           },
           "size": {
-            "px": 28
+            "px": 36
           }
         }
       ],
@@ -189,6 +189,14 @@
     16
   ],
   "toast": "fellowship-toast",
+  "options": {
+    "usage": {
+      "kind": "switch",
+      "label": "Model usage",
+      "description": "Show Claude, Codex and Gemini limits in the status bar.",
+      "default": true
+    }
+  },
   "theme": {
     "light": "shire",
     "dark": "mordor"
