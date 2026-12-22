@@ -36,7 +36,7 @@ Your agents become the Fellowship and your spaces become the realms. Light mode 
 - **Backdrop:** a halftone glow behind the terminals, a field of gold and green in the Shire and an ember in Mordor.
 - **Notifications:** toasts and macOS banners in character, with the sprite. Each hero has a line of their own ("Gandalf arrives precisely when he means to", "Gimli won't take another step without you").
 - **Dock badge:** the Herdr icon shows how many agents are waiting for you.
-- **Status bar:** counts agents by state ("2 on the road · 1 awaiting counsel").
+- **Status bar:** counts agents by state ("2 on the road · 1 awaiting counsel") and shows how much of your Claude, Codex and Gemini subscriptions you have used (see [Model usage](#model-usage-optional)).
 - **Also included:** a Claude Code icon holding the Ring, a hobbit-door shell icon, and custom alert sounds.
 
 ## Rare editions
@@ -65,7 +65,7 @@ When the draw lands on Gandalf, he has a **1% chance** of coming as **Epic Sax G
 
 ## Install
 
-Made for Herdr 0.1.16. Tested on macOS. Linux and Windows should work but are untested.
+Needs Herdr 0.1.19 or later. Tested on macOS. Linux and Windows should work but are untested.
 
 ### macOS and Linux
 
@@ -116,6 +116,16 @@ Herdr doesn't report an agent's model or context use, so the cards read them off
 - **Codex and others:** `85% context left` or `Context left until auto-compact: 12%`.
 
 When nothing matches, the card simply has no bar.
+
+### Model usage (optional)
+
+The status bar shows how much of each subscription's 5-hour and weekly (`7d`) limits you have used, in yellow from 60% and red from 85%. Hover one to see when it resets. There is nothing to set up: every 5 minutes, while the window is visible, it asks the CLIs you are already signed in to. It never reads your tokens.
+
+- **Claude:** `claude`, through `/usage`. It costs no tokens.
+- **Codex:** `codex`, through its app server.
+- **Gemini:** `agy`, Antigravity's CLI. The `gemini` CLI doesn't report a subscription's limits.
+
+A CLI that is missing, signed out or without a subscription doesn't show. To turn it all off, switch off **Model usage** in Settings > Look.
 
 ## Editing the art
 
